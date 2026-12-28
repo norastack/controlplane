@@ -37,8 +37,10 @@ func run(ctx context.Context, kubeconfig string) error {
 }
 
 func main() {
-	config := flag.String("kubeconfig", "", "path to the target cluster kubeconfig")
-	flag.Parse()
+	// controller-runtime registers kubeconfig on the default FlagSet.
+	flags := flag.NewFlagSet("observer", flag.ExitOnError)
+	config := flags.String("kubeconfig", "", "path to the target cluster kubeconfig")
+	flags.Parse(os.Args[1:])
 	if err := run(ctrl.SetupSignalHandler(), *config); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
