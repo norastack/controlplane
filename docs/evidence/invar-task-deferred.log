@@ -1,0 +1,22 @@
+MemAvailable:    3755696 kB
+some avg10=0.01 avg60=0.35 avg300=0.39 total=57973802
+full avg10=0.01 avg60=0.28 avg300=0.32 total=57095385
+ 1  1 1403736 151804 141880 4567976    0    0     4  1516 5032 6688 17  2 81  0  0  0
+ 2  0 1403736 254852 141576 4562820    0    0     0    80 7288 9672 26  5 69  0  0  0
+ 3  0 1403736 250764 141576 4563564    0    0   740     0 6629 8860 32  4 64  0  0  0
+ 2  0 1403736 229800 141596 4567040    0    0  3744     4 7094 9626 30  5 65  0  0  0
+ 4  1 1403736 164432 148960 4610704    0    0 50860 47480 24605 41732 33  9 55  3  0  0
+MemAvailable:    3809780 kB
+some avg10=0.00 avg60=0.33 avg300=0.39 total=57977033
+full avg10=0.00 avg60=0.26 avg300=0.32 total=57098284
+[go-tool-guard] waiting for host go-test exclusive lock (<shared-lock>, timeout=30s)...
+[go-tool-guard] acquired exclusive lock after 2s
+cgroup run-p264760-i266073.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+Invar [FAIL] profile=task scope=diff (3749ms)
+
+Verifications:
+  - [FAIL] feature:PUBLIC-CONSUMER:task [PUBLIC-CONSUMER] (514ms)
+      # example.com/controlplane/sample.test
+      S2 skipping expensive link for stale test binary
+
+Summary: units=3 errors=0 warnings=0 baselined=0 evidence=sha256:a2bca11b889dcab6aca9963935a0a5d40bde6f59a4ead47d21fd18474d56fef3

@@ -23,6 +23,8 @@ bash scripts/check.sh sample
 
 `examples/` 是独立消费者模块。脚本只在临时目录中创建 go.work，use 两个本地模块。消费者没有临时 replace 或不可下载的框架版本。参考实现见 [sample](examples/sample/sample.go)，黑盒 [contract.Check](examples/contract/check.go) 只要求测试传入 Run，生成项目可直接复用。已有集群只接入 [manageronly](examples/manageronly/main.go)，其观察器需 ConfigMap 的 list/watch 权限。
 
+样例默认在临时目录编译。需要复用编译产物时，可将 `SAMPLE_TEST_BINARY` 设为私有可写目录下的绝对文件路径。脚本每次调用 `go test -c` 检查构建标识，目标过期时重新编译并覆盖。每次检查都执行 TestSample 并新建隔离数据目录。
+
 ## 运行边界
 
 - 本轮 API 仅绑定 127.0.0.1 随机端口。Kubernetes GenericAPIServer 启用内存证书与每次新建的 loopback bearer token。凭据仅供可信的本机组件使用。未提供对外监听、业务身份、租户权限、生产证书轮换和托管集群部署。

@@ -1,0 +1,75 @@
+MemAvailable:    3615124 kB
+some avg10=0.01 avg60=0.05 avg300=0.12 total=54704102
+full avg10=0.00 avg60=0.03 avg300=0.11 total=53997479
+ 3  0 1373620 560956 147100 4065808    0    0   264  2912 9408 13318 31  5 62  2  0  0
+ 9  0 1373620 559584 147100 4065820    0    0     8     0 6627 9107 31  4 65  0  0  0
+ 3  0 1373620 545572 147836 4069588    0    0  4756   248 12261 18865 34  6 60  0  0  0
+ 5  0 1373620 437804 149448 4105408    0    0 36184  1356 16857 26298 36  8 56  1  0  0
+ 2  0 1373620 419152 149448 4105576    0    0     0     0 7792 10766 31  5 64  0  0  0
+MemAvailable:    3440188 kB
+some avg10=0.00 avg60=0.04 avg300=0.12 total=54704998
+full avg10=0.00 avg60=0.02 avg300=0.10 total=53998372
+cgroup run-p259256-i260560.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+S2 pause for PSI 0.51
+S2 resume 0.49
+S2 pause for PSI 0.58
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.41
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.5
+S2 pause for PSI 0.59
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.42
+S2 pause for PSI 0.52
+S2 resume 0.43
+S2 pause for PSI 0.53
+S2 resume 0.43
+S2 pause for PSI 0.53
+S2 resume 0.44
+S2 pause for PSI 0.54
+S2 resume 0.44
+Invar [INCOMPLETE] profile=task scope=diff (198347ms)
+  Incomplete Reason: context deadline exceeded
+
+Verifications:
+  - [FAIL] feature:PUBLIC-CONSUMER:task [PUBLIC-CONSUMER] (195564ms)
+
+Summary: units=3 errors=0 warnings=0 baselined=0 evidence=sha256:7c69de525ec6fbe1cb0d898569029bebdb8ed1501446d588c4c501e47c1dd880

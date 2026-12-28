@@ -9,7 +9,20 @@ export GOWORK="$work/go.work"
 cd "$root/examples"
 case "${1:-}" in
  sample)
-    go test -p=1 -parallel=1 -count=1 -ldflags='-s -w' -timeout=120s -v -run '^TestSample$' ./sample
+    # The Go tool verifies whether an existing target matches the build.
+    # Always execute the resulting test, even when no relink was necessary.
+    binary="${SAMPLE_TEST_BINARY:-$work/sample.test}"
+    if [[ "$binary" != /* || -d "$binary" ]]; then
+        echo 'SAMPLE_TEST_BINARY must be an absolute file path' >&2
+        exit 2
+    fi
+    go test -p=1 -c -ldflags='-s -w' -o "$binary" ./sample
+    "$binary" -test.parallel=1 -test.count=1 -test.timeout=120s -test.v -test.run '^TestSample$' | tee "$work/sample.log"
+    # Testing exits successfully even when the filter matches no test.
+    grep -q '^--- PASS: TestSample ' "$work/sample.log" || {
+        echo 'TestSample did not run to completion' >&2
+        exit 1
+    }
     ;;
  manager)
     go build -p=1 -ldflags='-s -w' -o "$work/observer" ./manageronly

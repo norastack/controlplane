@@ -29,7 +29,7 @@ cmd/*-apiserver/main.go 传 WithEtcdOptions 与 WithRESTStorageProviders，app/s
 
 ## 环境
 
-实际工具链 Go 1.27.1 linux/amd64，目标 apiserver 和 controller-runtime 均声明 Go 1.26.0。etcd 3.6.11 ec166e2，Go 1.25.9。Invar v0.1.0 4ebd314。未依赖 kube-apiserver 或 envtest 二进制。默认 GOPATH 下缓存及 sumdb 无写权限，切到会话私有 GOPATH、GOCACHE 和 TMPDIR，保留校验。goutils v1.3.0 可按原路径解析到 d43ea4f1e973cfd5f402807130ab230274acfaf4，未引入运行时依赖。
+实际工具链 Go 1.27.1 linux/amd64，目标 apiserver 和 controller-runtime 均声明 Go 1.26.0。etcd 3.6.11 ec166e2，Go 1.25.9。全局 Invar 自报 v0.1.0 4ebd314，C5 改用 S3 按标签构建的稳定工具，详见[验证记录](verification.md)。未依赖 kube-apiserver 或 envtest 二进制。默认 GOPATH 下缓存及 sumdb 无写权限，切到会话私有 GOPATH、GOCACHE 和 TMPDIR，保留校验。goutils v1.3.0 可按原路径解析到 d43ea4f1e973cfd5f402807130ab230274acfaf4，未引入运行时依赖。
 
 ## 复测与诊断
 

@@ -54,3 +54,31 @@ bash scripts/check.sh manager
 GOWORK="$work/go.work" go test -c -vet=off -ldflags="-s -w" -o "$work/sample.test" ./examples/sample
 "$work/sample.test" -test.count=1 -test.v -test.timeout=120s -test.run '^TestSample$'
 ```
+
+## C5 本仓依赖方向与变更验证
+
+S2 采用 S3 I1 r1 的规则，Invar 使用 S3 从 v0.1.0 标签 `11d6bd2677c16a53a07ba94bb3a3515ff7b3f53e` 构建的工具。以下命令从框架根执行，`$invar` 是该工具的绝对路径。共享主机上逐条放入独占守护器。使用和 B1 相同的 Go 编译选项，外层持锁，Invar 不重复申请。
+
+```bash
+export GOFLAGS='-p=1 -gcflags=k8s.io/...=-dwarf=false -vet=off'
+"$invar" -C "$PWD" check --profile fast --scope full
+"$invar" -C "$PWD" verify --profile task --base 7874677bf71037e4754ab765bfa03e255c896420
+```
+
+- [fast 全仓通过](evidence/invar-fast.log)，3 个单元，0 错误，0 警告。首次检查受[私有缓存符号链接](evidence/invar-fast-incomplete.log)影响。将缓存留在排除的 `_output`，移除链接，解决扫描问题。另用 go list -deps 检查两个消费者。包图检查无法证明 Run 调用时传入了注册参数。
+- [task 首次超时](evidence/invar-task-timeout.log)。已触发 PUBLIC-CONSUMER，但链接时内存压力反复升高，超过 3 分钟期限，返回 INCOMPLETE。停止本批残留的 Go 和链接进程。改为先由 Go 判定目标是否需要更新，再直接运行编译出的测试程序。首次尝试复用旧目标时，[受控检查返回 FAIL](evidence/invar-task-deferred.log)，因为 Go 要求重新链接且本次主动禁用了高成本链接。两次均未运行黑盒。
+- [task 复测通过](evidence/invar-task.log)，退出 0。与 C1 比对时，PUBLIC-CONSUMER 触发并通过，用时 6149 ms。S2 将 `SAMPLE_TEST_BINARY` 指向 C4 r1 的私有样例程序。仅在 go test -c 期间恢复原 GOPATH、GOCACHE、TMPDIR 路径，额外用本地 -toolexec 限制器拒绝实际编译和链接，保留工具版本查询。Go 按构建标识确认可复用，随后运行真实 TestSample。脚本还要求输出中出现该测试的 PASS，避免测试被跳过时误判。此项验证变更映射及行为，未重建程序。常规复测使用上面两条命令即可，默认随源码编译。
+
+### 与 S3 生成样例对照
+
+只读核对 S3 的 I3 填写差异和 N1 静态检查。生成入口以 Group() 和 SampleController() 作为显式变参，分别从 apiserver.Run、manager.Run 接入，测试直接调用 contract.Check(t, plane.Run)。四个填写位置分别提供期望和观测字段、空值校验、状态更新逻辑和 /registry/s2 前缀。生成样例额外跳过已标删除的对象，未改变本轮对无终结器对象的断言。两处缺注册均被静态检查检出。独立实测结果以 S3 的 I4 记录为准，索引见上级任务书。
+
+## C5 恢复演练的实测范围
+
+| 项目 | 本轮结果和证据 |
+|---|---|
+| 同版重启 | PASS。S2 [B1](evidence/sample-r1.log) 复用临时数据目录，重启 etcd 和应用，UID、版本、spec、status 一致。|
+| 同版重建 | PASS，引用 S3 的 B-ref。S2 另起链接时遇持续压力，主动停测。S3 从上述 r1.1 导出框架与参考消费者，独立编译并运行通过，TestSample 用时 4.10 s。S2 只读核对原始记录，8 个模块选择和 11 条 B1、B2 事件均一致，忽略每次随机分配的 UID。S3 目录中重启前后的 UID 均为 `01fa5661-79f6-4cc7-a017-08cea7bd6f52`。仅证明同源码重建后行为可复现。|
+| 配置恢复、程序降级 | NOT RUN。未更换实际部署配置，首版无历史程序可切回。|
+| 跨版读回 | N/A。首版没有上一版可读取本版写入的数据，升级和回退兼容性均未验证。|
+| 备份恢复 | NOT RUN。未导出和恢复 etcd 快照。试点前由产品维护者按 [回退条件](pilot.md) 在隔离环境单独演练。|

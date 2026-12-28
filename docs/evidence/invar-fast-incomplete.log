@@ -1,0 +1,16 @@
+MemAvailable:    3729832 kB
+some avg10=0.10 avg60=0.14 avg300=0.21 total=54335637
+full avg10=0.10 avg60=0.13 avg300=0.19 total=53648192
+ 2  0 1345552 254920  96956 4539916    0    0    20     0 7161 9814 32  4 64  0  0  0
+ 3  0 1345552 246912  96964 4554504    0    0 14596    88 7321 10003 31  4 65  0  0  0
+ 6  0 1345552 247772  96964 4554536    0    0    20     0 6910 9607 32  4 65  0  0  0
+ 2  0 1345552 250168  96964 4554576    0    0    36     0 6004 8064 29  4 67  0  0  0
+ 2  0 1345552 249484  96964 4554576    0    0     0     0 6584 8838 33  3 64  0  0  0
+MemAvailable:    3743708 kB
+some avg10=0.05 avg60=0.13 avg300=0.21 total=54335874
+full avg10=0.05 avg60=0.12 avg300=0.19 total=53648429
+cgroup run-p252280-i253582.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+Invar [INCOMPLETE] profile=fast scope=full (1403ms)
+  Incomplete Reason: read .local: is a directory
+
+Summary: units=3 errors=0 warnings=0 baselined=0 evidence=sha256:7fad53e2e5edade6915d5e76f50ed8f6a89536998474af33794717ec9f1f7173
