@@ -112,10 +112,13 @@ func Check(t *testing.T, run runner) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if len(created.GetManagedFields()) == 0 {
+		t.Fatal("creation missing managed fields")
+	}
 	if _, status := values(created); status != "" {
 		t.Fatalf("status supplied on create: %q", status)
 	}
-	t.Logf("B1 invalid create=422, create uid=%s rv=%s status cleared", created.GetUID(), created.GetResourceVersion())
+	t.Logf("B1 invalid create=422, create uid=%s rv=%s status cleared, managed fields present", created.GetUID(), created.GetResourceVersion())
 	obj := api.converge(t, "alpha")
 	if obj.GetAnnotations()["race"] != "won" || !strings.HasPrefix(api.writes(t), "409,200") {
 		t.Fatalf("B2 expected real stale write and retry, got %s", api.writes(t))

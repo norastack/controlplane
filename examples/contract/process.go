@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -20,6 +21,7 @@ type process struct {
 	done    chan struct{}
 	err     error
 	stopped bool
+	etcd    bool
 }
 
 func start(t *testing.T, cmd *exec.Cmd) *process {
@@ -50,9 +52,17 @@ func start(t *testing.T, cmd *exec.Cmd) *process {
 func (p *process) stop(t *testing.T) {
 	t.Helper()
 	p.stopped = true
-	_ = p.cmd.Process.Signal(os.Interrupt)
+	signalErr := p.cmd.Process.Signal(os.Interrupt)
 	select {
 	case <-p.done:
+		// etcd on Unix restores the default handler and re-raises the
+		// received interrupt after closing its listeners and data directory.
+		if p.etcd && signalErr == nil {
+			if ws, ok := p.cmd.ProcessState.Sys().(syscall.WaitStatus); ok && ws.Signaled() && ws.Signal() == syscall.SIGINT {
+				t.Logf("etcd pid=%d stopped on requested SIGINT", p.cmd.Process.Pid)
+				return
+			}
+		}
 		if p.err != nil {
 			t.Errorf("%s exited: %v", p.cmd.Path, p.err)
 		}
@@ -108,6 +118,7 @@ func (c cluster) start(t *testing.T) *process {
 		}
 	}
 	p := start(t, cmd)
+	p.etcd = true
 	client := &http.Client{Timeout: time.Second}
 	defer client.CloseIdleConnections()
 	p.wait(t, "etcd /health", func() error {

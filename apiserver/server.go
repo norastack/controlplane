@@ -72,18 +72,27 @@ func configure(cfg storage.Config, store *storage.Store, listener net.Listener, 
 	// Keep business validation in the supplied strategies. Use an unstructured
 	// object model for managed fields until consumers supply structural schemas.
 	definitions := map[string]common.OpenAPIDefinition{}
+	namer := openapi.NewDefinitionNamer(cfg.Scheme)
 	for _, g := range groups {
 		for _, r := range g.Resources {
 			obj, err := cfg.Scheme.New(g.Version.WithKind(r.Kind))
 			if err != nil {
 				return nil, err
 			}
+			// Non-generated objects have Go canonical names on the API path,
+			// while the scheme indexes the REST-friendly definition name.
+			name, err := cfg.Scheme.ToOpenAPIDefinitionName(g.Version.WithKind(r.Kind))
+			if err != nil {
+				return nil, err
+			}
+			_, extensions := namer.GetDefinitionName(name)
 			model := spec.Schema{SchemaProps: spec.SchemaProps{Type: []string{"object"}}}
+			model.Extensions = extensions
 			model.AddExtension("x-kubernetes-preserve-unknown-fields", true)
 			definitions[openapiutil.GetCanonicalTypeName(obj)] = common.OpenAPIDefinition{Schema: model}
 		}
 	}
-	c.OpenAPIV3Config = server.DefaultOpenAPIV3Config(func(common.ReferenceCallback) map[string]common.OpenAPIDefinition { return definitions }, openapi.NewDefinitionNamer(cfg.Scheme))
+	c.OpenAPIV3Config = server.DefaultOpenAPIV3Config(func(common.ReferenceCallback) map[string]common.OpenAPIDefinition { return definitions }, namer)
 	c.SkipOpenAPIInstallation = true
 	return c, nil
 }
