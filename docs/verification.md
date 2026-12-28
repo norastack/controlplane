@@ -1,6 +1,6 @@
 # S2 本地验证
 
-本页随验证更新。固定提交见上级任务书交接表，证据目录保存命令输出，主机路径已简化。只覆盖手工消费者，生成结果和缺注册反例由 S3 独立记录。
+固定提交和跨仓原件见上级任务书交接表，证据目录保存 S2 命令输出，主机路径已简化。S2 运行手工消费者并复核 S3 的对照结果。空目录生成和缺注册反例由 S3 独立执行和记录。
 
 ## 组合与复测
 
@@ -72,6 +72,13 @@ export GOFLAGS='-p=1 -gcflags=k8s.io/...=-dwarf=false -vet=off'
 ### 与 S3 生成样例对照
 
 只读核对 S3 的 I3 填写差异和 N1 静态检查。生成入口以 Group() 和 SampleController() 作为显式变参，分别从 apiserver.Run、manager.Run 接入，测试直接调用 contract.Check(t, plane.Run)。四个填写位置分别提供期望和观测字段、空值校验、状态更新逻辑和 /registry/s2 前缀。生成样例额外跳过已标删除的对象，未改变本轮对无终结器对象的断言。两处缺注册均被静态检查检出。独立实测结果以 S3 的 I4 记录为准，索引见上级任务书。
+
+S3 I4 r1 的生成工具为 `s3-local`，源码 `03757f625f1389c953a0cca4fa2774c71e7da621`，二进制 SHA-256 为 `0fb2bbfb1277ac1c1dc1d17b2320ae3fe58fc9399f2df1dcfb70e604246ad157`。使用 k8s/apiserver-group、controller 2.1.0 和 component-config、e2e-spec 1.1.0。生成模块 `example.org/generated` 声明 Go 1.27.1，在临时 go.work 中引用 C4 r1.1 与 examples。S3 的 B-ref、B 命令末行均为 PASS。S2 比对两个 graph 与本仓 deps 末 8 行，再从三个输出各取 11 条 B1/B2 记录，去掉测试文件行号和每次分配的 UID 后按顺序相同。每次重启前后分别校验本次的 UID。无需修改框架或重跑。
+
+| S3 原始记录 | B1 读写和重启 | B2 冲突、稳定和删除 |
+|---|---|---|
+| r1-B/ref.raw，4.10 s | 通过。非法创建和更新 422，重启后 UID 不变，rv=9，期望和状态为 beta | 通过。状态 PUT 为 409,200,200，三次注解后无多写，删除后连续 10 次 404 |
+| r1-B/generated.raw，4.44 s | 通过。两次非法写入 422，重启前后 UID 均为 `027fc6b1-e3ae-40fa-922b-98d908b31a3d`，rv=9，期望和状态为 beta | 通过。alpha、beta 分别收敛，状态 PUT 为 409,200,200，三次注解后无多写，删除后连续 10 次 404 |
 
 ## C5 恢复演练的实测范围
 
