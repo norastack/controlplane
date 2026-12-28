@@ -1,0 +1,20 @@
+MemAvailable:    3676040 kB
+some avg10=0.24 avg60=0.18 avg300=0.24 total=54058110
+full avg10=0.24 avg60=0.15 avg300=0.21 total=53394991
+ 6  0 1322500 299068 126272 4427988    0    0    88    92 8486 12239 31  5 64  0  0  0
+ 2  0 1322500 299832 126272 4427992    0    0     0     0 7647 10495 33  4 63  0  0  0
+ 2  0 1322500 302172 126272 4428000    0    0     4     0 6531 9118 31  3 66  0  0  0
+ 4  0 1322500 302548 126272 4428008    0    0     4     0 7196 9783 34  4 63  0  0  0
+ 2  0 1322500 310664 126284 4428008    0    0     0   232 6807 9341 31  4 65  0  0  0
+MemAvailable:    3688648 kB
+some avg10=0.16 avg60=0.17 avg300=0.24 total=54058110
+full avg10=0.16 avg60=0.14 avg300=0.20 total=53394991
+cgroup run-p251683-i252980.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+=== RUN   TestRegistrationErrors
+--- PASS: TestRegistrationErrors (0.00s)
+=== RUN   TestInterruptedStartup
+{"level":"warn","ts":"2026-12-29T00:35:34.181557+0800","logger":"etcd-client","caller":"v3@v3.7.1/retry_interceptor.go:68","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x178f3c8b2400/127.0.0.1:41888","peer":"Peer{Addr: <nil>, LocalAddr: <nil>, AuthInfo: <nil>}","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = Canceled desc = context canceled while waiting for connections to become ready"}
+W1229 00:35:34.181678  251764 logging.go:55] [core] [Channel #1 SubChannel #2] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:41888", ServerName: "127.0.0.1:41888", }. Err: connection error: desc = "error reading server preface: connection reset by peer"
+--- PASS: TestInterruptedStartup (0.03s)
+PASS
+ok  	github.com/norastack/controlplane/apiserver	0.053s

@@ -1,0 +1,34 @@
+MemAvailable:    3579428 kB
+some avg10=0.05 avg60=0.25 avg300=0.27 total=53944577
+full avg10=0.03 avg60=0.19 avg300=0.23 total=53295719
+ 6  0 1298888 144760 170568 4465992    0    0  6408     0 16302 28943 36  8 56  0  0  0
+ 4  0 1302756 206900 168572 4473404    0 3864  1580  3888 11355 18364 38  7 55  0  0  0
+ 3  0 1302756 247728 161212 4447304    0    0   232     0 9961 14848 37  7 56  0  0  0
+ 8  0 1302756 298372 161260 4384996    0    0    36   520 13251 19906 34  6 60  0  0  0
+ 2  0 1302756 300656 161260 4385020    0    0    20     0 6667 9008 31  4 65  0  0  0
+MemAvailable:    3607152 kB
+some avg10=0.03 avg60=0.23 avg300=0.27 total=53953179
+full avg10=0.01 avg60=0.17 avg300=0.22 total=53303707
+cgroup run-p249135-i250408.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+=== RUN   TestSample
+    sample_test.go:8: etcd pid=249142 endpoint=http://127.0.0.1:41184 /health=200
+    sample_test.go:8: API + Manager pid=249150 https://127.0.0.1:41398 /readyz=200 unsigned=401
+    sample_test.go:8: B1 discovery: only sample.norastack.io/v1alpha1, cluster-scoped samples and samples/status
+    sample_test.go:8: B1 invalid create=422, create uid=ddee5e9f-2607-48eb-80ce-ab3b22194880 rv=2 status cleared, managed fields present
+    sample_test.go:8: B2 converged rv=4 spec="alpha" status="alpha"
+    sample_test.go:8: B2 controller status PUTs after concurrent patch: 409,200
+    sample_test.go:8: B1 invalid update=422, unchanged rv=4
+    sample_test.go:8: B2 converged rv=6 spec="beta" status="beta"
+    sample_test.go:8: B2 converged rv=9 spec="beta" status="beta"
+    sample_test.go:8: B2 three metadata changes, no extra status writes, PUTs=409,200,200 stable rv=9
+    sample_test.go:8: API + Manager stopped, rebound 127.0.0.1:41398
+    sample_test.go:8: etcd pid=249142 stopped on requested SIGINT
+    sample_test.go:8: B1 restarting etcd with same data directory and a fresh API + Manager process
+    sample_test.go:8: etcd pid=249175 endpoint=http://127.0.0.1:41184 /health=200
+    sample_test.go:8: API + Manager pid=249182 https://127.0.0.1:41810 /readyz=200 unsigned=401
+    sample_test.go:8: B1 read back uid=ddee5e9f-2607-48eb-80ce-ab3b22194880 rv=9 spec=beta status=beta
+    sample_test.go:8: B2 deleted, 10 consecutive 404 responses in 1s
+    sample_test.go:8: API + Manager stopped, rebound 127.0.0.1:41810
+    sample_test.go:8: etcd pid=249175 stopped on requested SIGINT
+--- PASS: TestSample (4.35s)
+PASS

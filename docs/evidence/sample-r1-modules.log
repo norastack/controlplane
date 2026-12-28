@@ -1,0 +1,13 @@
+.local/sample.test: go1.27.1
+	path	example.com/controlplane/sample.test
+	mod	example.com/controlplane	(devel)
+	dep	github.com/norastack/controlplane	(devel)
+	dep	go.etcd.io/etcd/client/v3	v3.7.1	h1:0PEMMC0KuZmVIN+RAbdqfkZ45pYTgKVtmBEbRCvZFUg=
+	dep	k8s.io/api	v0.37.0	h1:Z//Vj9N7RA/yS2sDmxyeo7h+RR4zbUrd2vrd3Z0TbB4=
+	dep	k8s.io/apiextensions-apiserver	v0.37.0	h1:zRMQ3+/LIE5oZ0tVvXwYHC+dIkSP5cjNWju7AZU1LOI=
+	dep	k8s.io/apimachinery	v0.37.0	h1:Np2AbDtf8x6RDHiD8T9LbKJ9gaegeVNa8yNm5FuGKm0=
+	dep	k8s.io/apiserver	v0.37.0	h1:TXg7OxsOWrAH8J4Zi/gBAZuMw1Dfdd+6cca2h4qjRqo=
+	dep	k8s.io/client-go	v0.37.0	h1:nsN31fy8wBySuZ+QRnKmrjRSQLOG2rvoGN0tKd12zhQ=
+	dep	sigs.k8s.io/controller-runtime	v0.25.1	h1:BKgU9OeE8xv8EbbM8cY0NVzTQs35rokkdq1jh12fMb4=
+	build	-gcflags=k8s.io/...=-dwarf=false
+	build	-ldflags="-s -w"
