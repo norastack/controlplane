@@ -1,37 +1,13 @@
---- plane/sample_types.go
-+++ plane/sample_types.go
-@@ -7,11 +7,11 @@
- 
- // SLOT: supply scalar fields. Deep-copy any pointers, slices or maps added here.
- type SampleSpec struct {
--	// Desired fields.
-+	Value string `json:"value"`
- }
- 
- type SampleStatus struct {
--	// Observed fields.
-+	ObservedValue string `json:"observedValue"`
- }
- 
- type Sample struct {
---- plane/sample_resource.go
-+++ plane/sample_resource.go
-@@ -30,6 +30,8 @@
- }
- 
- func validateSample(obj runtime.Object) field.ErrorList {
--	// SLOT: enforce domain constraints using field paths.
-+	if obj.(*Sample).Spec.Value == "" {
-+		return field.ErrorList{field.Required(field.NewPath("spec", "value"), "a value is required")}
-+	}
- 	return nil
- }
+base-sha256 11def92bac7317ee4ae2d3adbd78042bbe4e3bd78a027a5d9ab26d1cac7ececc plane/config.go
+--- plane/config.go
++++ plane/config.go
+@@ -14 +14 @@
+-		Prefix: "/registry/sample",
++		Prefix: "/registry/s2",
+base-sha256 fc177d9de50a39437e2e60b7c4d30bc13a5623aa782724afcce8e04143de8112 plane/sample_controller.go
 --- plane/sample_controller.go
 +++ plane/sample_controller.go
-@@ -30,6 +30,9 @@
- 	if current.DeletionTimestamp != nil {
- 		return ctrl.Result{}, nil
- 	}
+@@ -33,2 +33,5 @@
 -	// SLOT: derive status, skip equal values and propagate write errors.
 -	return ctrl.Result{}, nil
 +	if current.Status.ObservedValue == current.Spec.Value {
@@ -39,15 +15,20 @@
 +	}
 +	current.Status.ObservedValue = current.Spec.Value
 +	return ctrl.Result{}, r.Status().Update(ctx, &current)
- }
---- plane/config.go
-+++ plane/config.go
-@@ -11,7 +11,7 @@
- func StorageConfig(endpoint string, scheme *runtime.Scheme) storage.Config {
- 	return storage.Config{
- 		Endpoints: []string{endpoint},
--		Prefix: "/registry/sample",
-+		Prefix: "/registry/s2",
- 		Scheme: scheme,
- 		Codecs: serializer.NewCodecFactory(scheme),
- 	}
+base-sha256 6a26c862bb2b11193cde9fdadcd9497de5c97196021b2226669bba90c5807ce0 plane/sample_resource.go
+--- plane/sample_resource.go
++++ plane/sample_resource.go
+@@ -33 +33,3 @@
+-	// SLOT: enforce domain constraints using field paths.
++	if obj.(*Sample).Spec.Value == "" {
++		return field.ErrorList{field.Required(field.NewPath("spec", "value"), "a value is required")}
++	}
+base-sha256 eb8b1099dfe3864d36eddda09a0d789a7aba860d2dc4560fc506f46d473e9253 plane/sample_types.go
+--- plane/sample_types.go
++++ plane/sample_types.go
+@@ -10 +10 @@
+-	// Desired fields.
++	Value string `json:"value"`
+@@ -14 +14 @@
+-	// Observed fields.
++	ObservedValue string `json:"observedValue"`
