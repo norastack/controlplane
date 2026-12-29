@@ -1,0 +1,53 @@
+--- plane/sample_types.go
++++ plane/sample_types.go
+@@ -7,11 +7,11 @@
+ 
+ // SLOT: supply scalar fields. Deep-copy any pointers, slices or maps added here.
+ type SampleSpec struct {
+-	// Desired fields.
++	Value string `json:"value"`
+ }
+ 
+ type SampleStatus struct {
+-	// Observed fields.
++	ObservedValue string `json:"observedValue"`
+ }
+ 
+ type Sample struct {
+--- plane/sample_resource.go
++++ plane/sample_resource.go
+@@ -30,6 +30,8 @@
+ }
+ 
+ func validateSample(obj runtime.Object) field.ErrorList {
+-	// SLOT: enforce domain constraints using field paths.
++	if obj.(*Sample).Spec.Value == "" {
++		return field.ErrorList{field.Required(field.NewPath("spec", "value"), "a value is required")}
++	}
+ 	return nil
+ }
+--- plane/sample_controller.go
++++ plane/sample_controller.go
+@@ -30,6 +30,9 @@
+ 	if current.DeletionTimestamp != nil {
+ 		return ctrl.Result{}, nil
+ 	}
+-	// SLOT: derive status, skip equal values and propagate write errors.
+-	return ctrl.Result{}, nil
++	if current.Status.ObservedValue == current.Spec.Value {
++		return ctrl.Result{}, nil
++	}
++	current.Status.ObservedValue = current.Spec.Value
++	return ctrl.Result{}, r.Status().Update(ctx, &current)
+ }
+--- plane/config.go
++++ plane/config.go
+@@ -11,7 +11,7 @@
+ func StorageConfig(endpoint string, scheme *runtime.Scheme) storage.Config {
+ 	return storage.Config{
+ 		Endpoints: []string{endpoint},
+-		Prefix: "/registry/sample",
++		Prefix: "/registry/s2",
+ 		Scheme: scheme,
+ 		Codecs: serializer.NewCodecFactory(scheme),
+ 	}
