@@ -2,7 +2,7 @@ apiVersion: invar.dev/v1alpha1
 kind: PatternPack
 metadata:
   name: controlplane/e2e-spec
-  version: 1.0.0
+  version: 1.1.0
   summary: Call an independent black-box contract with the real Run entry
   languages:
   - go
@@ -28,25 +28,30 @@ spec:
         deletion against temporary etcd.
     params:
       entry:
-        type: path
+        type: go_import
         default: plane
       group:
         type: string
+        pattern: "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
         required: true
       kind:
         type: pascal_ident
+        reserved: [Group, GV, AddToScheme, StorageConfig, ManagerOptions, Run, Main]
+        pattern: "[A-Z][A-Za-z0-9]{0,59}"
         required: true
       modulePath:
-        type: string
+        type: go_import
         required: true
       contractPath:
-        type: string
+        type: go_import
         required: true
     requiredFiles:
     - ${entry}/run.go
     - ${entry}/${kind_snake}_controller.go
     requiredContent:
-      "${entry}/group.go": 'Group: "${group_lower}.'
+      "${entry}/${kind_snake}_e2e_test.go": 'contract "${contractPath}"'
+      "${entry}/${kind_snake}_types.go": 'type ${kind} struct {'
+      "${entry}/group.go": 'Group: "${group}.'
     outputs:
     - template: templates/plane_registration_test.go.tmpl
       to: ${entry}/${kind_snake}_registration_test.go

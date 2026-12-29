@@ -11,7 +11,7 @@ import (
 func StorageConfig(endpoint string, scheme *runtime.Scheme) storage.Config {
 	return storage.Config{
 		Endpoints: []string{endpoint},
-		Prefix: "/registry/{{ .group_lower }}",
+		Prefix: "/registry/{{ .group }}",
 		Scheme: scheme,
 		Codecs: serializer.NewCodecFactory(scheme),
 	}

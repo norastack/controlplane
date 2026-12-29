@@ -7,6 +7,6 @@ import (
 	contract "{{ .contractPath }}"
 )
 
-func Test{{ .kind_pascal }}(t *testing.T) {
+func Test{{ .kind }}(t *testing.T) {
 	contract.Check(t, plane.Run)
 }

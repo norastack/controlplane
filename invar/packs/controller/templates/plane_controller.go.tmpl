@@ -8,22 +8,22 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-func {{ .kind_pascal }}Controller() manager.Controller {
+func {{ .kind }}Controller() manager.Controller {
 	return manager.Controller{
 		Name: "{{ .kind_lower }}",
 		Setup: func(m ctrl.Manager) error {
-			return ctrl.NewControllerManagedBy(m).For(&{{ .kind_pascal }}{}).
-				Complete(&{{ .kind_pascal }}Reconciler{Client: m.GetClient()})
+			return ctrl.NewControllerManagedBy(m).For(&{{ .kind }}{}).
+				Complete(&{{ .kind }}Reconciler{Client: m.GetClient()})
 		},
 	}
 }
 
-type {{ .kind_pascal }}Reconciler struct {
+type {{ .kind }}Reconciler struct {
 	client.Client
 }
 
-func (r *{{ .kind_pascal }}Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	var current {{ .kind_pascal }}
+func (r *{{ .kind }}Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+	var current {{ .kind }}
 	if err := r.Get(ctx, req.NamespacedName, &current); err != nil {
 		return ctrl.Result{}, client.IgnoreNotFound(err)
 	}

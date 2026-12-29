@@ -7,7 +7,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
-var GV = schema.GroupVersion{Group: "{{ .group_lower }}.{{ .domain }}", Version: "{{ .version }}"}
+var GV = schema.GroupVersion{Group: "{{ .group }}.{{ .domain }}", Version: "{{ .version }}"}
 
 // AddToScheme installs external types for clients and external plus internal types for storage.
 func AddToScheme(s *runtime.Scheme, server bool) {

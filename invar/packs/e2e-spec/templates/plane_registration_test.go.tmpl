@@ -7,9 +7,9 @@ import (
 	"testing"
 )
 
-// Test{{ .kind_pascal }}Registration checks the explicit variadic arguments of the generated
-// entry. Run this file alone for fast feedback. Test{{ .kind_pascal }} covers the live behavior.
-func Test{{ .kind_pascal }}Registration(t *testing.T) {
+// Test{{ .kind }}Registration checks the explicit variadic arguments of the generated
+// entry. Run this file alone for fast feedback. Test{{ .kind }} covers the live behavior.
+func Test{{ .kind }}Registration(t *testing.T) {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, "run.go", nil, 0)
 	if err != nil {
@@ -20,7 +20,7 @@ func Test{{ .kind_pascal }}Registration(t *testing.T) {
 		fixed        int
 	}{
 		{"apiserver", "Group", 2},
-		{"manager", "{{ .kind_pascal }}Controller", 3},
+		{"manager", "{{ .kind }}Controller", 3},
 	} {
 		found := 0
 		at := fset.Position(file.Pos())

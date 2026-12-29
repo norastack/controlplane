@@ -6,30 +6,30 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation/field"
 )
 
-func {{ .kind_pascal }}Resource() apiserver.Resource {
+func {{ .kind }}Resource() apiserver.Resource {
 	return apiserver.Resource{
-		Kind: "{{ .kind_pascal }}", Plural: "{{ .kind_plural }}", Singular: "{{ .kind_lower }}",
-		Prepare: prepare{{ .kind_pascal }}, PrepareStatus: prepare{{ .kind_pascal }}Status,
-		Validate: validate{{ .kind_pascal }},
+		Kind: "{{ .kind }}", Plural: "{{ .kind_plural }}", Singular: "{{ .kind_lower }}",
+		Prepare: prepare{{ .kind }}, PrepareStatus: prepare{{ .kind }}Status,
+		Validate: validate{{ .kind }},
 	}
 }
 
-func prepare{{ .kind_pascal }}(obj, old runtime.Object) {
-	next := obj.(*{{ .kind_pascal }})
-	next.Status = {{ .kind_pascal }}Status{}
+func prepare{{ .kind }}(obj, old runtime.Object) {
+	next := obj.(*{{ .kind }})
+	next.Status = {{ .kind }}Status{}
 	if old != nil {
-		next.Status = old.(*{{ .kind_pascal }}).Status
+		next.Status = old.(*{{ .kind }}).Status
 	}
 }
 
-func prepare{{ .kind_pascal }}Status(obj, old runtime.Object) {
-	next := obj.(*{{ .kind_pascal }})
+func prepare{{ .kind }}Status(obj, old runtime.Object) {
+	next := obj.(*{{ .kind }})
 	status, version := next.Status, next.ResourceVersion
-	*next = *old.DeepCopyObject().(*{{ .kind_pascal }})
+	*next = *old.DeepCopyObject().(*{{ .kind }})
 	next.Status, next.ResourceVersion = status, version
 }
 
-func validate{{ .kind_pascal }}(obj runtime.Object) field.ErrorList {
+func validate{{ .kind }}(obj runtime.Object) field.ErrorList {
 	// SLOT: enforce domain constraints using field paths.
 	return nil
 }

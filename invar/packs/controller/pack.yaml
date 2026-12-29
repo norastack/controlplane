@@ -2,7 +2,7 @@ apiVersion: invar.dev/v1alpha1
 kind: PatternPack
 metadata:
   name: controlplane/controller
-  version: 1.0.0
+  version: 1.1.0
   summary: Register a status observer with manager.Run
   languages:
   - go
@@ -31,20 +31,25 @@ spec:
         the two Run registration blocks.
     params:
       entry:
-        type: path
+        type: go_import
         default: plane
       group:
         type: string
+        pattern: "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
         required: true
       kind:
         type: pascal_ident
+        reserved: [Group, GV, AddToScheme, StorageConfig, ManagerOptions, Run, Main]
+        pattern: "[A-Z][A-Za-z0-9]{0,59}"
         required: true
     requiredFiles:
     - ${entry}/group.go
     - ${entry}/config.go
     - ${entry}/${kind_snake}_types.go
+    - ${entry}/${kind_snake}_resource.go
     requiredContent:
-      "${entry}/group.go": 'Group: "${group_lower}.'
+      "${entry}/${kind_snake}_types.go": 'type ${kind} struct {'
+      "${entry}/group.go": 'Group: "${group}.'
     outputs:
     - template: templates/plane_run.go.tmpl
       to: ${entry}/run.go
@@ -63,10 +68,10 @@ spec:
       file: ${entry}/run.go
       anchor: controllers
       required: true
-      content: "\t\t\t{{ .kind_pascal }}Controller(),"
+      content: "\t\t\t{{ .kind }}Controller(),"
     editableSlots:
     - id: SLOT-OBSERVE
       path: ${entry}/${kind_snake}_controller.go
       symbols:
-      - ${kind_pascal}Reconciler.Reconcile
+      - ${kind}Reconciler.Reconcile
       instruction: Compute owned status, skip unchanged state and ignore deletion.

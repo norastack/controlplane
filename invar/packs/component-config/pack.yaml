@@ -2,7 +2,7 @@ apiVersion: invar.dev/v1alpha1
 kind: PatternPack
 metadata:
   name: controlplane/component-config
-  version: 1.0.0
+  version: 1.1.0
   summary: Map the endpoint and client scheme to framework options
   languages:
   - go
@@ -24,15 +24,16 @@ spec:
       - Review the consumer storage prefix and leave unspecified manager options to the framework.
     params:
       entry:
-        type: path
+        type: go_import
         default: plane
       group:
         type: string
+        pattern: "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
         required: true
     requiredFiles:
     - ${entry}/group.go
     requiredContent:
-      "${entry}/group.go": 'Group: "${group_lower}.'
+      "${entry}/group.go": 'Group: "${group}.'
     outputs:
     - template: templates/plane_config.go.tmpl
       to: ${entry}/config.go
