@@ -1,0 +1,27 @@
+apiVersion: invar.dev/v1alpha1
+kind: PackageManifest
+metadata:
+  name: controlplane
+spec:
+  module: github.com/norastack/controlplane
+  requires:
+    capabilities:
+    - module-selection
+    - protected-paths
+    - wiring-patches
+  compatibility:
+    moduleVersions:
+    - local
+  exports:
+    packs:
+    - id: controlplane/apiserver-group
+      path: packs/apiserver-group
+    - id: controlplane/component-config
+      path: packs/component-config
+    - id: controlplane/controller
+      path: packs/controller
+    - id: controlplane/e2e-spec
+      path: packs/e2e-spec
+    conventions:
+    - id: controlplane/registration
+      path: conventions/registration.yaml

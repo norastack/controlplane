@@ -1,0 +1,70 @@
+apiVersion: invar.dev/v1alpha1
+kind: PatternPack
+metadata:
+  name: controlplane/controller
+  version: 1.0.0
+  summary: Register a status observer with manager.Run
+  languages:
+  - go
+spec:
+  params:
+    entry:
+      type: path
+      default: plane
+  decisionContract:
+    summary: Add one observer per Kind. Fill Reconcile. Keep Group() and the controller arguments inside the
+      two Run registration blocks.
+  scaffold:
+    defaultVariant: controlplane-observer
+    variants:
+    - name: controlplane-observer
+      summary: Register a status observer with manager.Run
+      requiresExternalModules: true
+      protectedPaths:
+      - ${entry}/run.go
+      wiringSteps:
+      - Supply group and config in this entry. Confirm manager.Run receives each controller exactly once.
+    defaultAction: add-controller
+    actions:
+    - name: add-controller
+      summary: Add one observer per Kind. Fill Reconcile. Keep Group() and the controller arguments inside
+        the two Run registration blocks.
+    params:
+      entry:
+        type: path
+        default: plane
+      group:
+        type: string
+        required: true
+      kind:
+        type: pascal_ident
+        required: true
+    requiredFiles:
+    - ${entry}/group.go
+    - ${entry}/config.go
+    - ${entry}/${kind_snake}_types.go
+    outputs:
+    - template: templates/plane_run.go.tmpl
+      to: ${entry}/run.go
+      role: wiring
+      skipIfExists: true
+    - template: templates/plane_controller.go.tmpl
+      to: ${entry}/${kind_snake}_controller.go
+      role: slot
+    wiringPatches:
+    - id: plane-api-groups
+      file: ${entry}/run.go
+      anchor: api-groups
+      required: true
+      content: "\t\tGroup(),"
+    - id: plane-controllers
+      file: ${entry}/run.go
+      anchor: controllers
+      required: true
+      content: "\t\t\t{{ .kind_pascal }}Controller(),"
+    editableSlots:
+    - id: SLOT-OBSERVE
+      path: ${entry}/${kind_snake}_controller.go
+      symbols:
+      - ${kind_pascal}Reconciler.Reconcile
+      instruction: Compute owned status, skip unchanged state and ignore deletion.

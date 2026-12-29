@@ -1,0 +1,56 @@
+apiVersion: invar.dev/v1alpha1
+kind: PatternPack
+metadata:
+  name: controlplane/e2e-spec
+  version: 1.0.0
+  summary: Call an independent black-box contract with the real Run entry
+  languages:
+  - go
+spec:
+  params:
+    entry:
+      type: path
+      default: plane
+  decisionContract:
+    summary: Supply contractPath for a public test package with Check(t, Run). Run the registration test file
+      alone for static evidence. Run the full package with a dedicated ephemeral store for behavior.
+  scaffold:
+    defaultVariant: controlplane
+    variants:
+    - name: controlplane
+      summary: Call an independent black-box contract with the real Run entry
+      requiresExternalModules: true
+      protectedPaths:
+      - ${entry}/${kind_snake}_e2e_test.go
+      - ${entry}/${kind_snake}_registration_test.go
+      wiringSteps:
+      - Ensure contractPath exports Check(t, Run) for this resource. Exercise storage, restart, status and
+        deletion against temporary etcd.
+    params:
+      entry:
+        type: path
+        default: plane
+      group:
+        type: string
+        required: true
+      kind:
+        type: pascal_ident
+        required: true
+      modulePath:
+        type: string
+        required: true
+      contractPath:
+        type: string
+        required: true
+    requiredFiles:
+    - ${entry}/run.go
+    - ${entry}/${kind_snake}_controller.go
+    outputs:
+    - template: templates/plane_registration_test.go.tmpl
+      to: ${entry}/${kind_snake}_registration_test.go
+      role: plumbing
+      skipIfExists: true
+    - template: templates/plane_test.go.tmpl
+      to: ${entry}/${kind_snake}_e2e_test.go
+      role: plumbing
+      skipIfExists: true
