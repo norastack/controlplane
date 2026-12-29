@@ -1,0 +1,21 @@
+MemAvailable:    7200712 kB
+some avg10=0.39 avg60=1.68 avg300=0.95 total=61076885
+full avg10=0.37 avg60=1.60 avg300=0.87 total=60104280
+ 0  1 1405692 2141912 159932 5756024    0    0     0  2408 4479 5782 18  2 80  0  0  0
+ 1  0 1405692 2148968 160012 5756184    0    0     0   312 3986 5046 14  2 84  0  0  0
+ 1  0 1405692 2152696 160012 5756184    0    0     0     0 4233 5400 16  2 82  0  0  0
+ 3  0 1405692 2144476 160080 5760300    0    0  4244     0 8813 12680 17  5 78  0  0  0
+ 2  0 1405692 2061572 160600 5773092    0    0 11600     0 15301 23998 22  7 70  0  0  0
+MemAvailable:    7138624 kB
+some avg10=0.21 avg60=1.52 avg300=0.93 total=61076885
+full avg10=0.20 avg60=1.44 avg300=0.86 total=60104280
+[go-tool-guard] waiting for host go-test exclusive lock (<shared-lock>, timeout=30s)...
+[go-tool-guard] acquired exclusive lock after 2s
+cgroup run-p268783-i270116.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+Invar [PASS] profile=task scope=diff (7656ms)
+
+Verifications:
+  - [PASS] feature:PUBLIC-CONSUMER:task [PUBLIC-CONSUMER] (6149ms)
+
+Summary: units=3 errors=0 warnings=0 baselined=0 evidence=sha256:f54ad5c05bebceafe1e975ca70f18230bac5e8e06f75d8d1002583149e9751f5
+Architecture holds.

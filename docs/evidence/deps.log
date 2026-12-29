@@ -1,0 +1,20 @@
+MemAvailable:    3643876 kB
+some avg10=0.59 avg60=0.19 avg300=0.26 total=53571674
+full avg10=0.46 avg60=0.16 avg300=0.23 total=52959071
+ 2  0 1286916 297532 258140 4305860    0    0   592   304 8781 12757 32  4 64  0  0  0
+ 2  0 1286916 299536 258140 4305860    0    0     0     0 6114 8462 31  3 66  0  0  0
+ 3  0 1286916 300912 258148 4305860    0    0     8     0 6276 8647 32  3 65  0  0  0
+ 2  0 1286916 302028 258148 4305872    0    0     4     0 6917 9565 32  4 64  0  0  0
+ 3  0 1286916 307528 258160 4306088    0    0   228     0 7438 10795 33  5 63  0  0  0
+MemAvailable:    3644200 kB
+some avg10=0.39 avg60=0.18 avg300=0.25 total=53572457
+full avg10=0.31 avg60=0.15 avg300=0.23 total=52959803
+cgroup run-p246403-i247628.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+github.com/norastack/controlplane  1.27.1
+example.com/controlplane  1.27.1
+k8s.io/api v0.37.0 1.26.0
+k8s.io/apimachinery v0.37.0 1.26.0
+k8s.io/apiserver v0.37.0 1.26.0
+k8s.io/client-go v0.37.0 1.26.0
+sigs.k8s.io/controller-runtime v0.25.1 1.26.0
+go.etcd.io/etcd/client/v3 v3.7.1 1.26

@@ -1,0 +1,20 @@
+MemAvailable:    3500392 kB
+some avg10=0.00 avg60=0.31 avg300=0.36 total=52827942
+full avg10=0.00 avg60=0.29 avg300=0.33 total=52256224
+ 3  0 1136732 154576 410220 4294572    0    0    12 52996 8911 12710 33  5 62  0  0  0
+ 4  0 1136732 145016 410580 4296140    0    0   344   164 13276 22787 35  7 59  0  0  0
+ 4  0 1136732 133144 410604 4296520    0    0   172     0 17880 33841 34  8 58  0  0  0
+ 4  0 1137248 150692 408776 4281068    0  516 11408 48432 14381 23081 38  7 54  0  0  0
+ 2  0 1137248 133352 411636 4286576    0    0  8216    44 11793 17475 31  6 63  1  0  0
+MemAvailable:    3519600 kB
+some avg10=0.00 avg60=0.28 avg300=0.36 total=52834046
+full avg10=0.00 avg60=0.27 avg300=0.33 total=52262318
+[go-test-guard] waiting for host go-test exclusive lock (<shared-lock>, timeout=30s)...
+[go-test-guard] acquired exclusive lock after 25s
+cgroup run-p239108-i240299.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+=== RUN   TestRegistration
+--- PASS: TestRegistration (0.00s)
+=== RUN   TestRunStopsRunnable
+--- PASS: TestRunStopsRunnable (0.00s)
+PASS
+ok  	github.com/norastack/controlplane/manager	0.012s

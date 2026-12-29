@@ -1,0 +1,29 @@
+MemAvailable:    3614812 kB
+some avg10=0.00 avg60=0.17 avg300=0.25 total=53956383
+full avg10=0.00 avg60=0.12 avg300=0.21 total=53306175
+ 4  0 1302752 208660 170444 4465456    0    0 13260 59772 17340 28746 36  9 55  1  0  0
+ 3  0 1302752 359012 160296 4382784    0    0 18880 67924 11494 16471 38  9 52  0  0  0
+ 4  0 1302752 244328 164672 4420412    0    0  4924     4 11999 17008 36  9 54  1  0  0
+ 4  0 1302752 190816 165168 4430356    0    0  2688     0 12083 17285 43  6 51  0  0  0
+17  0 1302752 209140 165380 4449284    0    0   704     0 13343 19576 41  6 53  0  0  0
+MemAvailable:    3544740 kB
+some avg10=0.00 avg60=0.15 avg300=0.24 total=53972145
+full avg10=0.00 avg60=0.11 avg300=0.20 total=53318901
+[go-tool-guard] waiting for host go-test exclusive lock (<shared-lock>, timeout=30s)...
+[go-tool-guard] acquired exclusive lock after 5s
+cgroup run-p251351-i252647.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+github.com/norastack/controlplane/manager
+.local/tmp/tmp.yqTMBcTJx7/observer flag redefined: kubeconfig
+panic: .local/tmp/tmp.yqTMBcTJx7/observer flag redefined: kubeconfig
+
+goroutine 1 [running]:
+flag.(*FlagSet).Var(0x1b10aac86070, {0x2217fc0, 0x1b10aac80e70}, {0x1369f09, 0xa}, {0x138e96d, 0x25})
+	GOROOT/src/flag/flag.go:1028 +0x385
+flag.(*FlagSet).StringVar(...)
+	GOROOT/src/flag/flag.go:879
+flag.(*FlagSet).String(0x1b10aac86070, {0x1369f09, 0xa}, {0x0, 0x0}, {0x138e96d, 0x25})
+	GOROOT/src/flag/flag.go:892 +0xa9
+flag.String(...)
+	GOROOT/src/flag/flag.go:899
+main.main()
+	examples/manageronly/main.go:40 +0x3c

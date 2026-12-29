@@ -1,0 +1,94 @@
+apiVersion: invar.dev/v1alpha1
+kind: PatternPack
+metadata:
+  name: controlplane/apiserver-group
+  version: 1.1.0
+  summary: Register a cluster-scoped single-version group and storage resources
+  languages:
+  - go
+spec:
+  params:
+    entry:
+      type: path
+      default: plane
+  decisionContract:
+    summary: Run bootstrap-group once. Use add-kind with the same domain, group and version to register additional
+      resources. Review the plural, scope, fields and deep copies.
+  scaffold:
+    defaultVariant: controlplane
+    variants:
+    - name: controlplane
+      summary: Register a cluster-scoped single-version group and storage resources
+      requiresExternalModules: true
+      protectedPaths:
+      - ${entry}/group.go
+      wiringSteps:
+      - Use one group/version per entry. Bootstrap once, then add-kind in the same directory.
+      - Add component-config and controlplane-observer before running the live contract.
+    defaultAction: bootstrap-group
+    actions:
+    - name: bootstrap-group
+      summary: Run bootstrap-group once. Use add-kind with the same domain, group and version to register
+        additional resources. Review the plural, scope, fields and deep copies.
+    - name: add-kind
+      summary: Run bootstrap-group once. Use add-kind with the same domain, group and version to register
+        additional resources. Review the plural, scope, fields and deep copies.
+    params:
+      entry:
+        type: go_import
+        default: plane
+      group:
+        type: string
+        pattern: "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+        required: true
+      kind:
+        type: pascal_ident
+        reserved: [Group, GV, AddToScheme, StorageConfig, ManagerOptions, Run, Main]
+        pattern: "[A-Z][A-Za-z0-9]{0,59}"
+        required: true
+      version:
+        type: string
+        pattern: "[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?"
+        default: v1alpha1
+      domain:
+        type: string
+        pattern: '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:[.][a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*'
+        required: true
+    requiredContent:
+      "${entry}/${kind_snake}_types.go": 'type ${kind} struct {'
+      "${entry}/group.go": 'Group: "${group}.${domain}", Version: "${version}"'
+    outputs:
+    - template: templates/plane_group.go.tmpl
+      to: ${entry}/group.go
+      role: wiring
+      onlyActions:
+      - bootstrap-group
+      skipIfExists: true
+    - template: templates/plane_types.go.tmpl
+      to: ${entry}/${kind_snake}_types.go
+      role: slot
+    - template: templates/plane_resource.go.tmpl
+      to: ${entry}/${kind_snake}_resource.go
+      role: slot
+    wiringPatches:
+    - id: plane-known-types
+      file: ${entry}/group.go
+      anchor: known-types
+      required: true
+      content: "\t\t&{{ .kind }}{}, &{{ .kind }}List{},"
+    - id: plane-resources
+      file: ${entry}/group.go
+      anchor: resources
+      required: true
+      content: "\t\t\t{{ .kind }}Resource(),"
+    editableSlots:
+    - id: SLOT-RESOURCE-FIELDS
+      path: ${entry}/${kind_snake}_types.go
+      symbols:
+      - ${kind}Spec
+      instruction: Define desired and observed fields and their deep copies.
+    - id: SLOT-RESOURCE-POLICY
+      path: ${entry}/${kind_snake}_resource.go
+      symbols:
+      - validate${kind}
+      instruction: Validate required fields and preserve main/status isolation.

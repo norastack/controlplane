@@ -1,0 +1,37 @@
+MemAvailable:    3731608 kB
+some avg10=0.42 avg60=0.22 avg300=0.25 total=54139892
+full avg10=0.42 avg60=0.19 avg300=0.21 total=53470116
+ 3  0 1341920 507564 106872 4272672    0    0    40     0 7901 11461 32  5 64  0  0  0
+ 4  0 1341920 502912 106872 4274516    0    0  1432     0 7930 10886 31  5 65  0  0  0
+ 2  0 1341920 505300 106872 4274528    0    0     8     0 7639 10428 34  4 63  0  0  0
+ 2  0 1341920 500752 106872 4274588    0    0    40     0 7503 10611 31  4 64  0  0  0
+ 2  0 1341920 502256 106936 4274708    0    0    16   436 6361 8496 28  4 68  0  0  0
+MemAvailable:    3722696 kB
+some avg10=0.28 avg60=0.20 avg300=0.24 total=54140217
+full avg10=0.28 avg60=0.18 avg300=0.21 total=53470340
+cgroup run-p251835-i253134.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+=== RUN   TestInvalidConfig
+=== RUN   TestInvalidConfig/codecs
+=== RUN   TestInvalidConfig/media
+=== RUN   TestInvalidConfig/prefix
+=== RUN   TestInvalidConfig/empty
+=== RUN   TestInvalidConfig/endpoints
+=== RUN   TestInvalidConfig/override
+=== RUN   TestInvalidConfig/version
+=== RUN   TestInvalidConfig/scheme
+--- PASS: TestInvalidConfig (0.00s)
+    --- PASS: TestInvalidConfig/codecs (0.00s)
+    --- PASS: TestInvalidConfig/media (0.00s)
+    --- PASS: TestInvalidConfig/prefix (0.00s)
+    --- PASS: TestInvalidConfig/empty (0.00s)
+    --- PASS: TestInvalidConfig/endpoints (0.00s)
+    --- PASS: TestInvalidConfig/override (0.00s)
+    --- PASS: TestInvalidConfig/version (0.00s)
+    --- PASS: TestInvalidConfig/scheme (0.00s)
+=== RUN   TestIndependentStores
+--- PASS: TestIndependentStores (0.00s)
+=== RUN   TestUnhealthyAndClose
+{"level":"warn","ts":"2026-12-29T00:35:42.101621+0800","logger":"etcd-client","caller":"v3@v3.7.1/retry_interceptor.go:68","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x11f3eb0baa00/127.0.0.1:41082","peer":"Peer{Addr: <nil>, LocalAddr: <nil>, AuthInfo: <nil>}","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded while waiting for connections to become ready"}
+--- PASS: TestUnhealthyAndClose (0.13s)
+PASS
+ok  	github.com/norastack/controlplane/storage	0.150s

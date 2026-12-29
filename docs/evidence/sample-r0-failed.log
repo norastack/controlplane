@@ -1,0 +1,75 @@
+MemAvailable:    3408756 kB
+some avg10=0.00 avg60=0.16 avg300=0.29 total=53350325
+full avg10=0.00 avg60=0.16 avg300=0.27 total=52749839
+ 3  0 1189920 120036 321408 4234828    0    0  1216     0 20686 33311 38  6 55  0  0  0
+ 4  0 1189920 181064 321348 4218572    0    0   760  3664 20866 33547 41  7 52  0  0  0
+ 3  0 1189920 132620 321348 4219280    0    0     8     0 18312 28948 41  6 53  0  0  0
+ 4  0 1190152 109640 321292 4195328    0  232  3508   236 14746 22579 39  6 54  0  0  0
+ 2  0 1190656 177220 320100 4175212    0  504  4204  2148 7645 10165 38  5 57  0  0  0
+MemAvailable:    3398864 kB
+some avg10=0.00 avg60=0.15 avg300=0.29 total=53353072
+full avg10=0.00 avg60=0.14 avg300=0.27 total=52752153
+cgroup run-p244040-i245237.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+=== RUN   TestSample
+    sample_test.go:8: etcd pid=244056 endpoint=http://127.0.0.1:40944 /health=200
+    sample_test.go:8: API + Manager pid=244069 https://127.0.0.1:42022 /readyz=200 unsigned=401
+    sample_test.go:8: B1 discovery: only sample.norastack.io/v1alpha1, cluster-scoped samples and samples/status
+    sample_test.go:8: B1 invalid create=422, create uid=61200c40-2378-4b67-82b4-4f9476c35e8c rv=2 status cleared
+    sample_test.go:8: B2 converged rv=4 spec="alpha" status="alpha"
+    sample_test.go:8: B2 controller status PUTs after concurrent patch: 409,200
+    sample_test.go:8: B1 invalid update=422, unchanged rv=4
+    sample_test.go:8: B2 converged rv=6 spec="beta" status="beta"
+    sample_test.go:8: B2 converged rv=9 spec="beta" status="beta"
+    sample_test.go:8: B2 three metadata changes, no extra status writes, PUTs=409,200,200 stable rv=9
+    sample_test.go:8: API + Manager stopped, rebound 127.0.0.1:42022
+    sample_test.go:8: /bin/etcd exited: signal: interrupt
+    sample_test.go:8: B1 restarting etcd with same data directory and a fresh API + Manager process
+    sample_test.go:8: etcd pid=244085 endpoint=http://127.0.0.1:40944 /health=200
+    sample_test.go:8: API + Manager pid=244092 https://127.0.0.1:42504 /readyz=200 unsigned=401
+    sample_test.go:8: B1 read back uid=61200c40-2378-4b67-82b4-4f9476c35e8c rv=9 spec=beta status=beta
+    sample_test.go:8: B2 deleted, 10 consecutive 404 responses in 1s
+    sample_test.go:8: API + Manager stopped, rebound 127.0.0.1:42504
+    sample_test.go:8: /bin/etcd exited: signal: interrupt
+    process.go:44: ./.local/sample.test output:
+        === RUN   TestSample
+        I1229 00:32:21.292065  244092 handler.go:309] Adding GroupVersion sample.norastack.io v1alpha1 to ResourceManager
+        I1229 00:32:21.293118  244092 secure_serving.go:214] Serving securely on 127.0.0.1:42504
+        I1229 00:32:21.293149  244092 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+        I1229 00:32:22.422561  244092 object_count_tracker.go:141] "StorageObjectCountTracker pruner is exiting"
+        I1229 00:32:22.422626  244092 secure_serving.go:262] Stopped listening on 127.0.0.1:42504
+        I1229 00:32:22.422637  244092 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+        --- PASS: TestSample (1.23s)
+        PASS
+    process.go:44: /bin/etcd output:
+        {"level":"warn","ts":"2026-12-29T00:32:21.026870+0800","caller":"embed/config.go:1207","msg":"Running http and grpc server on single port. This is not recommended for production."}
+        {"level":"warn","ts":"2026-12-29T00:32:21.027351+0800","caller":"embed/config.go:1207","msg":"Running http and grpc server on single port. This is not recommended for production."}
+        {"level":"warn","ts":"2026-12-29T00:32:21.067684+0800","caller":"auth/store.go:1137","msg":"simple token is not cryptographically signed"}
+        {"level":"error","ts":"2026-12-29T00:32:22.430777+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"mux: server closed","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*serveCtx).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/serve.go:90"}
+        {"level":"error","ts":"2026-12-29T00:32:22.430751+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"http: Server closed","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*serveCtx).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/serve.go:90"}
+        {"level":"warn","ts":"2026-12-29T00:32:22.431398+0800","caller":"embed/serve.go:193","msg":"stopping insecure grpc server due to error","error":"accept tcp 127.0.0.1:40944: use of closed network connection"}
+        {"level":"warn","ts":"2026-12-29T00:32:22.431425+0800","caller":"embed/serve.go:195","msg":"stopped insecure grpc server due to error","error":"accept tcp 127.0.0.1:40944: use of closed network connection"}
+        {"level":"error","ts":"2026-12-29T00:32:22.431431+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"accept tcp 127.0.0.1:40944: use of closed network connection","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*Etcd).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:906"}
+        {"level":"error","ts":"2026-12-29T00:32:22.438957+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"accept tcp 127.0.0.1:41050: use of closed network connection","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*Etcd).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:906"}
+    process.go:44: ./.local/sample.test output:
+        === RUN   TestSample
+        I1229 00:32:19.174717  244069 handler.go:309] Adding GroupVersion sample.norastack.io v1alpha1 to ResourceManager
+        I1229 00:32:19.176332  244069 secure_serving.go:214] Serving securely on 127.0.0.1:42022
+        I1229 00:32:19.176386  244069 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+        E1229 00:32:19.255386  244069 fieldmanager.go:159] "[SHOULD NOT HAPPEN] failed to update managedFields (restored previous managedFields from live object)" err="failed to convert new object (/bad; sample.norastack.io/v1alpha1, Kind=Sample) to smd typed: no corresponding type for sample.norastack.io/v1alpha1, Kind=Sample" versionKind="sample.norastack.io/v1alpha1, Kind=Sample" namespace="" name="bad"
+        I1229 00:32:20.982261  244069 object_count_tracker.go:141] "StorageObjectCountTracker pruner is exiting"
+        I1229 00:32:20.982396  244069 secure_serving.go:262] Stopped listening on 127.0.0.1:42022
+        I1229 00:32:20.982418  244069 tlsconfig.go:258] "Shutting down DynamicServingCertificateController"
+        --- PASS: TestSample (1.92s)
+        PASS
+    process.go:44: /bin/etcd output:
+        {"level":"warn","ts":"2026-12-29T00:32:17.989377+0800","caller":"embed/config.go:1207","msg":"Running http and grpc server on single port. This is not recommended for production."}
+        {"level":"warn","ts":"2026-12-29T00:32:17.989939+0800","caller":"embed/config.go:1207","msg":"Running http and grpc server on single port. This is not recommended for production."}
+        {"level":"warn","ts":"2026-12-29T00:32:18.047691+0800","caller":"auth/store.go:1137","msg":"simple token is not cryptographically signed"}
+        {"level":"error","ts":"2026-12-29T00:32:20.992684+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"mux: server closed","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*serveCtx).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/serve.go:90"}
+        {"level":"error","ts":"2026-12-29T00:32:20.992671+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"http: Server closed","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*serveCtx).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/serve.go:90"}
+        {"level":"warn","ts":"2026-12-29T00:32:20.993281+0800","caller":"embed/serve.go:193","msg":"stopping insecure grpc server due to error","error":"accept tcp 127.0.0.1:40944: use of closed network connection"}
+        {"level":"warn","ts":"2026-12-29T00:32:20.993306+0800","caller":"embed/serve.go:195","msg":"stopped insecure grpc server due to error","error":"accept tcp 127.0.0.1:40944: use of closed network connection"}
+        {"level":"error","ts":"2026-12-29T00:32:20.993312+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"accept tcp 127.0.0.1:40944: use of closed network connection","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*Etcd).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:906"}
+        {"level":"error","ts":"2026-12-29T00:32:21.002631+0800","caller":"embed/etcd.go:912","msg":"setting up serving from embedded etcd failed.","error":"accept tcp 127.0.0.1:41050: use of closed network connection","stacktrace":"go.etcd.io/etcd/server/v3/embed.(*Etcd).errHandler\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:912\ngo.etcd.io/etcd/server/v3/embed.(*Etcd).startHandler.func1\n\tgo.etcd.io/etcd/server/v3/embed/etcd.go:906"}
+--- FAIL: TestSample (4.53s)
+FAIL

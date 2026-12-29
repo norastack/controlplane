@@ -1,0 +1,21 @@
+apiVersion: invar.dev/v1alpha1
+kind: ConventionCard
+metadata:
+  name: controlplane/registration
+  title: Use separate schemes and start registered controllers after API readiness.
+  language: go
+  summary: Use separate schemes and start registered controllers after API readiness.
+spec:
+  triggers:
+    imports:
+    - github.com/norastack/controlplane/apiserver
+    - github.com/norastack/controlplane/manager
+  playbooks:
+  - id: registration
+    title: Use separate schemes and start registered controllers after API readiness.
+    whenToRead: Before editing registration, configuration or shutdown
+    file: playbooks/registration.md
+  rules:
+  - id: CONTROLPLANE-01
+    level: recommended
+    summary: Use separate schemes and start registered controllers after API readiness.

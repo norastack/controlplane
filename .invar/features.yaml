@@ -1,0 +1,11 @@
+apiVersion: invar.dev/v1alpha1
+kind: FeatureMap
+metadata: {name: consumers}
+spec:
+  features:
+    - id: PUBLIC-CONSUMER
+      title: Exercise Sample via HTTPS and a temporary etcd
+      owners: ["go.mod", "go.sum", "storage/**", "apiserver/**", "manager/**", "examples/**", "scripts/check.sh"]
+      verifiers:
+        - profile: task
+          command: ["bash", "scripts/check.sh", "sample"]

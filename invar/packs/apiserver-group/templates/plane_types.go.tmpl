@@ -1,0 +1,52 @@
+package plane
+
+import (
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
+)
+
+// SLOT: supply scalar fields. Deep-copy any pointers, slices or maps added here.
+type {{ .kind }}Spec struct {
+	// Desired fields.
+}
+
+type {{ .kind }}Status struct {
+	// Observed fields.
+}
+
+type {{ .kind }} struct {
+	metav1.TypeMeta   `json:",inline"`
+	metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec   {{ .kind }}Spec   `json:"spec"`
+	Status {{ .kind }}Status `json:"status,omitempty"`
+}
+
+type {{ .kind }}List struct {
+	metav1.TypeMeta `json:",inline"`
+	metav1.ListMeta `json:"metadata,omitempty"`
+	Items []{{ .kind }} `json:"items"`
+}
+
+func (in *{{ .kind }}) DeepCopyObject() runtime.Object {
+	if in == nil {
+		return nil
+	}
+	out := *in
+	in.ObjectMeta.DeepCopyInto(&out.ObjectMeta)
+	return &out
+}
+
+func (in *{{ .kind }}List) DeepCopyObject() runtime.Object {
+	if in == nil {
+		return nil
+	}
+	out := *in
+	in.ListMeta.DeepCopyInto(&out.ListMeta)
+	if in.Items != nil {
+		out.Items = make([]{{ .kind }}, len(in.Items))
+		for i := range in.Items {
+			out.Items[i] = *in.Items[i].DeepCopyObject().(*{{ .kind }})
+		}
+	}
+	return &out
+}

@@ -1,0 +1,18 @@
+MemAvailable:    3700332 kB
+some avg10=0.18 avg60=0.18 avg300=0.24 total=54036481
+full avg10=0.18 avg60=0.14 avg300=0.21 total=53373989
+ 2  0 1307576 260500 129628 4499468    0    0     0     0 6461 8640 32  4 64  0  0  0
+ 2  0 1307576 256048 129632 4509932    0    0 10464     0 7721 10304 32  3 64  0  0  0
+ 2  0 1307576 254960 129632 4509932    0    0     0     0 6240 8070 32  4 65  0  0  0
+ 2  0 1307576 242792 129688 4510072    0    0   168   224 8485 12255 33  5 62  0  0  0
+ 2  0 1307576 242864 129688 4510084    0    0     0     0 6050 8046 30  4 66  0  0  0
+MemAvailable:    3695548 kB
+some avg10=0.09 avg60=0.16 avg300=0.24 total=54037477
+full avg10=0.09 avg60=0.13 avg300=0.20 total=53374803
+cgroup run-p251542-i252838.scope high/max/swap ['805306368', '1073741824', '0'] lock exclusive
+github.com/norastack/controlplane/manager
+Usage of observer:
+  -kubeconfig string
+        path to the target cluster kubeconfig
+--kubeconfig is required
+B3 built. No standalone API/storage packages. Cluster runtime untested.
