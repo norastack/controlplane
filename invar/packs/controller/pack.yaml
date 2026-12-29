@@ -43,6 +43,8 @@ spec:
     - ${entry}/group.go
     - ${entry}/config.go
     - ${entry}/${kind_snake}_types.go
+    requiredContent:
+      "${entry}/group.go": 'Group: "${group_lower}.'
     outputs:
     - template: templates/plane_run.go.tmpl
       to: ${entry}/run.go

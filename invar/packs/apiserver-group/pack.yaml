@@ -49,6 +49,8 @@ spec:
       domain:
         type: string
         required: true
+    requiredContent:
+      "${entry}/group.go": 'Group: "${group_lower}.${domain}", Version: "${version}"'
     outputs:
     - template: templates/plane_group.go.tmpl
       to: ${entry}/group.go

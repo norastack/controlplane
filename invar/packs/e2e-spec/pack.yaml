@@ -45,6 +45,8 @@ spec:
     requiredFiles:
     - ${entry}/run.go
     - ${entry}/${kind_snake}_controller.go
+    requiredContent:
+      "${entry}/group.go": 'Group: "${group_lower}.'
     outputs:
     - template: templates/plane_registration_test.go.tmpl
       to: ${entry}/${kind_snake}_registration_test.go
